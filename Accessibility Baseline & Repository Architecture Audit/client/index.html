@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Operations Dashboard</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --accent: #0f4c81;
+      --accent-text: #ffffff;
+      --focus: #b45309;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      padding: 0.75rem 1rem;
+      z-index: 1000;
+    }
+    .skip-link:focus { left: 0.5rem; top: 0.5rem; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      grid-template-rows: auto 1fr auto;
+      min-height: 100vh;
+    }
+    header.site-header {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.75rem 1.25rem;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    aside.sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 1rem;
+    }
+    main { padding: 1.5rem; }
+    footer.site-footer {
+      grid-column: 1 / -1;
+      padding: 1rem 1.25rem;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.875rem;
+    }
+    section, article {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1rem 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    table { width: 100%; border-collapse: collapse; }
+    th, td {
+      border-bottom: 1px solid var(--border);
+      padding: 0.625rem 0.75rem;
+      text-align: left;
+    }
+    fieldset { border: 1px solid var(--border); border-radius: 6px; padding: 1rem; }
+    .field { margin-bottom: 0.875rem; }
+    label { display: block; font-weight: 600; margin-bottom: 0.25rem; }
+    input, select, textarea, button {
+      font: inherit;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    button.primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
+      cursor: pointer;
+    }
+    dialog {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.25rem;
+      max-width: 32rem;
+      width: calc(100% - 2rem);
+    }
+    @media (max-width: 800px) {
+      .layout { grid-template-columns: 1fr; }
+      aside.sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="layout">
+    <header class="site-header">
+      <div>
+        <strong>Enterprise Console</strong>
+      </div>
+      <nav aria-label="Primary navigation">
+        <ul style="display:flex; gap:1rem; list-style:none; margin:0; padding:0;">
+          <li><a href="#overview" aria-current="page">Overview</a></li>
+          <li><a href="#records">Records</a></li>
+          <li><a href="#intake">Intake Form</a></li>
+        </ul>
+      </nav>
+      <button type="button" class="primary" id="open-dialog-btn" aria-haspopup="dialog">
+        New Record
+      </button>
+    </header>
+
+    <aside class="sidebar" aria-label="Secondary filters and views">
+      <nav aria-label="Workspace sections">
+        <ul style="list-style:none; margin:0; padding:0; display:grid; gap:0.5rem;">
+          <li><a href="#overview">KPI Summary</a></li>
+          <li><a href="#records">Audit Queue</a></li>
+          <li><a href="#intake">Create Entry</a></li>
+        </ul>
+      </nav>
+    </aside>
+
+    <main id="main-content" tabindex="-1">
+      <section id="overview" aria-labelledby="overview-heading">
+        <h1 id="overview-heading">Operations Overview</h1>
+        <p aria-live="polite" id="status-region">Ready. No pending changes.</p>
+
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem;">
+          <article aria-labelledby="kpi-1">
+            <h2 id="kpi-1">Active Services</h2>
+            <p><strong>24</strong> healthy endpoints</p>
+          </article>
+          <article aria-labelledby="kpi-2">
+            <h2 id="kpi-2">Open A11y Items</h2>
+            <p><strong>5</strong> tracked issues</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="records" aria-labelledby="records-heading">
+        <h2 id="records-heading">Service Audit Table</h2>
+        <table>
+          <caption>Current accessibility and architecture items</caption>
+          <thead>
+            <tr>
+              <th scope="col">ID</th>
+              <th scope="col">Component</th>
+              <th scope="col">WCAG / Rule</th>
+              <th scope="col">Severity</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">WEB-001</th>
+              <td>Header Skip Link</td>
+              <td>2.4.1 Bypass Blocks</td>
+              <td>High</td>
+              <td>Open</td>
+            </tr>
+            <tr>
+              <th scope="row">WEB-002</th>
+              <td>Mobile Drawer</td>
+              <td>2.1.1 Keyboard</td>
+              <td>Critical</td>
+              <td>Open</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="intake" aria-labelledby="intake-heading">
+        <h2 id="intake-heading">Accessible Record Form</h2>
+        <form id="record-form" novalidate>
+          <fieldset>
+            <legend>Record Metadata</legend>
+
+            <div class="field">
+              <label for="record-title">Title <span aria-hidden="true">*</span></label>
+              <input id="record-title" name="title" type="text" required minlength="3" aria-describedby="title-hint">
+              <small id="title-hint">Enter at least 3 characters.</small>
+            </div>
+
+            <div class="field">
+              <label for="record-owner">Owner Email <span aria-hidden="true">*</span></label>
+              <input id="record-owner" name="ownerEmail" type="email" required autocomplete="email">
+            </div>
+
+            <div class="field">
+              <label for="record-severity">Severity</label>
+              <select id="record-severity" name="severity">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="critical">Critical</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="record-notes">Evidence Notes</label>
+              <textarea id="record-notes" name="notes" rows="3" maxlength="500"></textarea>
+            </div>
+          </fieldset>
+
+          <div style="margin-top:1rem; display:flex; gap:0.75rem;">
+            <button type="submit" class="primary">Save Record</button>
+            <button type="reset">Reset</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Semantic HTML5 &amp; WCAG 2.1 baseline — Enterprise Dashboard</p>
+    </footer>
+  </div>
+
+  <dialog id="record-dialog" aria-labelledby="dialog-title">
+    <form method="dialog" id="dialog-form">
+      <h2 id="dialog-title">Quick Create Record</h2>
+      <div class="field">
+        <label for="quick-id">Issue ID</label>
+        <input id="quick-id" name="quickId" type="text" required pattern="^WEB-[0-9]{3,}$" aria-label="Issue ID, format WEB-001">
+      </div>
+      <div style="display:flex; gap:0.5rem; justify-content:flex-end;">
+        <button type="button" id="cancel-dialog-btn">Cancel</button>
+        <button type="submit" class="primary">Confirm</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./src/components/a11y-controls.js"></script>
+</body>
+</html>
